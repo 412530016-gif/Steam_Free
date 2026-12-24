@@ -27,7 +27,7 @@ jobs:
       - name: Run Steam free games script
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python steam_free.py
+        run: python .github/workflows/steam_free.py
 
       - name: Commit updated sent_games.json
         run: |
