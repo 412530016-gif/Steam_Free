@@ -39,7 +39,7 @@ def fetch_free_steam_games():
                 "url": f"https://store.steampowered.com/app/{game_id}/",
             })
 
-    return free_games
+    return free_games[:2]
 
 def send_discord_webhook(game):
     embed = {
