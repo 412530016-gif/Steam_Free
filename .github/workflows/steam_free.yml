@@ -1,0 +1,39 @@
+name: Steam Free Games Notifier
+
+on:
+  schedule:
+    # UTC 時間 02:00 和 12:00 = 台灣時間 (UTC+8) 10:00 和 20:00
+    - cron: "0 2,12 * * *"
+  workflow_dispatch:  # 允許在 GitHub 網頁手動點按鈕執行測試
+
+permissions:
+  contents: write  # 允許自動把 sent_games.json 存回 repo 避免重複通知
+
+jobs:
+  check-steam:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run Steam free games script
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python steam_free.py
+
+      - name: Commit updated sent_games.json
+        run: |
+          if [ -f sent_games.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add sent_games.json
+            git diff --staged --quiet || (git commit -m "Update sent_games.json" && git push)
+          fi
