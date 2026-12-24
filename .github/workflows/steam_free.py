@@ -28,7 +28,7 @@ def fetch_free_steam_games():
 
     for item in specials:
         # discount_percent == 100 代表限時免費（100% off）
-        if item.get("discount_percent") >= 50 and item.get("final_price") == 0:
+        if item.get("discount_percent") == 50 and item.get("final_price") == 0:
             game_id = str(item["id"])
             original_price = item.get("original_price", 0) / 100  # Steam 價格單位為分
             free_games.append({
@@ -39,7 +39,7 @@ def fetch_free_steam_games():
                 "url": f"https://store.steampowered.com/app/{game_id}/",
             })
 
-    return free_games[:2]
+    return free_games
 
 def send_discord_webhook(game):
     embed = {
